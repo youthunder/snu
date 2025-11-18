@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지선이의 🍀합격🍀을 위한 면접 연습기 [서울대학교 디자인과]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nanum Gothic', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), 
+                        url('https://i.namu.wiki/i/qFghdDTNXEK1o5J6_ZdLLameGYP_c-UHIvtPkNEJREkOG6DeQ7vK9dHy9uSTNMiJrbExQeV2aFT9kGrRAjby6QyQ7pImoXxzQzXFmMWnd9JTXgeNzak1OIrCuuNmByCnCMSw0gvNEGZJrrvehVK7pg.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-overflow-scrolling: touch;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Jua', sans-serif;
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            line-height: 1.3;
+        }
+
+        h1 .subtitle {
+            display: block;
+            font-size: 1.8rem;
+            margin-top: 8px;
+        }
+
+        .timer-container {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .timer {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .timer-controls button {
+            background-color: white;
+            color: #1e5799;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-controls button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .timer-controls button:active {
+            transform: translateY(-1px);
+        }
+
+        .mode-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: #555;
+            border-bottom: 3px solid transparent;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .tab:hover {
+            background-color: #f5f5f5;
+            color: #1e5799;
+        }
+
+        .tab.active {
+            color: #1e5799;
+            border-bottom-color: #1e5799;
+            background-color: #f0f8ff;
+        }
+
+        .flashcard-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            min-height: 500px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-number {
+            display: none;
+        }
+
+        .bookmark-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 50%;
+            min-width: 50px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10;
+        }
+
+        .bookmark-button:hover {
+            background-color: rgba(0, 0, 0, 0.1);
+            transform: scale(1.1);
+        }
+
+        .bookmark-button.active {
+            color: #ffcc00;
+            background-color: rgba(255, 204, 0, 0.1);
+        }
+
+        .question {
+            font-size: 2.2rem;
+            margin: 70px auto 40px;
+            text-align: center;
+            color: #1e5799;
+            font-weight: bold;
+            max-width: 95%;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .question::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #1e5799, transparent);
+        }
+
+        .reveal-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .reveal-button {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(30, 87, 153, 0.3);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .reveal-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 87, 153, 0.4);
+        }
+
+        .reveal-button:active {
+            transform: translateY(0);
+        }
+
+        .reveal-button i {
+            transition: transform 0.3s ease;
+        }
+
+        .reveal-button.revealed i {
+            transform: rotate(180deg);
+        }
+
+        .reveal-content {
+            display: none;
+            background-color: #f8f9fa;
+            border: 2px solid #1e5799;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .reveal-content.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .keywords-content {
+            font-weight: 600;
+            color: #1e5799;
+        }
+
+        .keywords-content span {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 5px 12px;
+            margin: 5px 5px 5px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .answer-content {
+            white-space: normal;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        .question-set-item {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px dashed #e0e0e0;
+        }
+
+        .question-set-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question-number-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(30, 87, 153, 0.3);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(30, 87, 153, 0.4);
+        }
+
+        .nav-button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+                padding: 12px 20px;
+            }
+
+            h1 .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .question {
+                font-size: 1.4rem;
+                margin: 50px auto 25px;
+                line-height: 1.4;
+            }
+
+            .flashcard-container {
+                padding: 20px 15px;
+                min-height: auto;
+            }
+
+            .timer {
+                font-size: 1.8rem;
+            }
+
+            .timer-controls button {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                min-height: 40px;
+            }
+
+            .nav-button {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+                min-height: 45px;
+            }
+
+            .reveal-button {
+                padding: 12px 18px;
+                font-size: 0.95rem;
+            }
+
+            .reveal-content {
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .question-set-item {
+                margin-bottom: 25px;
+                padding-bottom: 25px;
+            }
+
+            .question-number-badge {
+                font-size: 0.85rem;
+                padding: 4px 12px;
+            }
+
+            .keywords-content span {
+                padding: 4px 10px;
+                margin: 3px 3px 3px 0;
+                font-size: 0.9rem;
+            }
+
+            .answer-content {
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>지선이의 🍀합격🍀을 위한 면접 연습기<br><span class="subtitle">[서울대학교 디자인과]</span></h1>
+        </header>
+
+        <div class="timer-container">
+            <div class="timer" id="timer">00:00:00</div>
+            <div class="timer-controls">
+                <button id="start-timer"><i class="fas fa-play"></i> 시작</button>
+                <button id="pause-timer"><i class="fas fa-pause"></i> 일시정지</button>
+                <button id="reset-timer"><i class="fas fa-redo"></i> 초기화</button>
+            </div>
+        </div>
+
+        <div class="mode-container">
+            <div class="tabs">
+                <div class="tab active" data-mode="sequential">
+                    <i class="fas fa-list-ol"></i> 번호순
+                </div>
+                <div class="tab" data-mode="reverse">
+                    <i class="fas fa-list-ul"></i> 역순
+                </div>
+                <div class="tab" data-mode="random">
+                    <i class="fas fa-random"></i> 랜덤
+                </div>
+                <div class="tab" data-mode="bookmark">
+                    <i class="fas fa-bookmark"></i> 북마크
+                </div>
+            </div>
+        </div>
+
+        <div class="flashcard-container">
+            <div class="question-number" id="question-number">문제 1</div>
+            <button class="bookmark-button" id="bookmark-btn" title="북마크">
+                <i class="far fa-star"></i>
+            </button>
+            
+            <div id="flashcard-content">
+                <div class="empty-message">
+                    문제 데이터를 불러오는 중...
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button" id="first-btn">
+                    <i class="fas fa-angle-double-left"></i> 처음으로
+                </button>
+                <button class="nav-button" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i> 이전 문제
+                </button>
+                <button class="nav-button" id="next-btn">
+                    다음 문제 <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 문제 데이터
+        const questionsData = [
+            {
+                id: "1",
+                text: "바바라 크루거 패러디 작업에서 메시지를 강화하기 위해 문구를 재구성한 것으로 기록되어 있습니다. 당신이 만든 문구와 배치가 원작과 비교해 어떤 해석의 차이를 만들었다고 보나요?",
+                keywords: "보편적 메시지, 실제 학교생활, 편견 사례, 구체적, 현실적, 대화체, 문제의식, 비대칭, 시선 흐름, 불편함, 내가 속한 맥락",
+                answer: "제가 재구성한 문구는 보편적 메시지를 담은 원작과 달리, 실제 학교생활에서 관찰한 편견 사례를 기반으로 작성된 것이 가장 큰 차이라고 생각합니다. 구체적이고 현실적인 대화체 문장을 사용해 문제의식을 추상적인 비판이 아니라 개인이 처한 현실의 문제로 좁혀 전달하고자 했습니다. 또한 문구를 일부러 비대칭으로 배치해 시선 흐름을 흔들어 불편함을 유도함으로써 메시지를 더 강하게 체감하도록 했습니다. 이런 점에서 제 작업은 사회 전체가 아닌 '내가 속한 맥락'에서 문제를 바라본다는 차별성이 있다고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "1-1",
+                text: "만약 동일한 메시지를 이미지 없이 텍스트만으로 전달해야 한다면 어떤 방식으로 구성하겠습니까?",
+                keywords: "문장의 리듬, 단락 구조, 시각적 긴장감, 짧고 단호한 문장, 길고 서술적인 문장, 교차 배치, 불안정, 실제 사례, 증언 형식, 열린 결말",
+                answer: "이미지가 없다면 문장의 리듬과 단락 구조로 시각적 긴장감을 대체하려고 할 것입니다. 짧고 단호한 문장과 길고 서술적인 문장을 교차 배치해 읽는 과정 자체가 불안정하게 느껴지도록 구성하겠습니다. 또한 실제 사례를 증언 형식으로 제시해 독자가 스스로 장면을 떠올리도록 유도하고, 마지막에는 판단을 독자에게 남기는 열린 결말 방식을 사용해 메시지의 여운을 강화할 것입니다.",
+                parentId: "1"
+            },
+            {
+                id: "2",
+                text: "12인 예술가 달력에서 작가의 개성을 유지하면서도 전체 톤을 통일했다고 했습니다. 통일성과 개성을 동시에 충족시키기 위해 설정한 핵심 기준 하나를 설명해 주세요.",
+                keywords: "정보 밀도의 통일, 작가별 색감, 형태적 특성, 그리드 시스템, 밀도, 작가의 개성, 시각적 안정성",
+                answer: "제가 설정한 핵심 기준은 '정보 밀도의 통일'이었습니다. 작가별 색감과 형태적 특성이 크게 다르기 때문에 외형을 억지로 통일하려 하기보다는 작품 정보·이름·대표 요소 등을 동일한 그리드 시스템 안에 배치하여 밀도를 일정하게 유지했습니다. 이 방식은 작가의 개성을 흐리지 않으면서도 달력이라는 연작의 시각적 안정성을 확보하는 데 효과적이었습니다.",
+                parentId: null
+            },
+            {
+                id: "2-1",
+                text: "그 기준이 무너진다면 어떤 디자인적 문제가 발생할까요?",
+                keywords: "정보 밀도, 사용자 시선 흐름, 혼란, 페이지 간 균형, 복잡, 단조, 작가의 중요도, 왜곡, 시리즈 전체의 목적성, 반복성, 연속성, 메시지 전달력",
+                answer: "정보 밀도가 달라지면 사용자 시선 흐름이 혼란스러워지고 페이지 간 균형이 무너질 가능성이 큽니다. 일부 페이지는 너무 복잡하고 다른 페이지는 지나치게 단조로워 보이면, 작가의 중요도가 왜곡되거나 시리즈 전체의 목적성이 흐려질 수 있습니다. 달력처럼 반복성과 연속성이 핵심인 매체에서 이러한 균열은 전체 메시지 전달력에 큰 영향을 줄 수 있습니다.",
+                parentId: "2"
+            },
+            {
+                id: "3",
+                text: "민화를 재해석했다고 기록되어 있습니다. 당신의 변용 방식이 문화적 전유가 아니라 창조적 계승이라고 설명할 수 있는 근거를 말해보세요.",
+                keywords: "민화의 상징, 역사적 의미, 의미 구조, 색채, 구도, 표현 방식, 현대적 변형, 호랑이, 풍자, 보호, 상징성, 전통의 정신, 시대적 맥락",
+                answer: "저는 민화의 상징과 역사적 의미를 충분히 조사한 뒤, 그 의미 구조를 유지한 채 색채·구도 등 표현 방식만 현대적으로 변형하는 방식을 선택했습니다. 예를 들어 호랑이가 가진 '풍자·보호'의 상징성을 흐리지 않으면서도 현대 사회의 메시지와 연결하기 위해 색상을 단순화하거나 장면 구성을 재배치했습니다. 전통의 정신을 존중하면서 시대적 맥락을 확장한 점에서 단순히 외형을 차용하는 문화적 전유가 아닌 창조적 계승이라고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "3-1",
+                text: "전통 요소를 변용할 때 가장 위험한 오해는 무엇이라고 보나요?",
+                keywords: "전통 요소의 맥락, 형태, 장식적 사용, 의미 왜곡, 문화적 불경, 오해, 전통적 도상, 의미",
+                answer: "가장 위험한 점은 전통 요소의 맥락을 무시한 채 형태만 장식적으로 사용해 의미를 왜곡하는 것입니다. 상징을 제대로 이해하지 못하면 문화적 불경이나 오해를 일으킬 수 있습니다. 이를 피하기 위해 저는 전통적 도상의 의미를 먼저 정리하고, 그 의미를 유지한 범위 안에서만 표현 방식을 바꾸는 기준을 세워 작업했습니다.",
+                parentId: "3"
+            },
+            {
+                id: "4",
+                text: "패스트 패션을 갈등론 관점으로 분석했다고 기록되어 있습니다. 이 분석을 브랜드 디자인 전략과 연결해 설명해 보세요.",
+                keywords: "갈등론 분석, 구조적 불평등, 브랜드 디자인, 시각적 커뮤니케이션, 소비 유도, 구조의 투명성, 지속가능 패션, 생산, 유통, 폐기, 투명성 중심, 브랜드 신뢰도, 가치의 일관성",
+                answer: "갈등론 분석을 통해 패스트 패션의 문제는 단순한 소비 문제가 아니라 구조적 불평등과 연결된다는 점을 이해하게 됐습니다. 이 관점을 브랜드 디자인에 적용하면, 시각적 커뮤니케이션은 소비를 유도하는 이미지가 아니라 구조의 투명성을 보여주는 장치가 되어야 합니다. 예를 들어 지속가능 패션 브랜드라면 생산·유통·폐기 전 과정을 시각적으로 공개하는 투명성 중심의 디자인 전략이 필요합니다. 이런 방식은 브랜드 신뢰도와 가치의 일관성을 강화한다고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "4-1",
+                text: "기업이 사회적 책임을 회피할 때 디자이너는 어떤 방식의 시각적 개입을 할 수 있을까요?",
+                keywords: "문제의 본질, 시각적으로 명료, 소비자, 정보 판단, 의류 폐기물, 규모, 상징적 이미지, 단계별 인포그래픽, 문제 인식, 사실 기반, 시각화, 신뢰, 비판적 인식",
+                answer: "디자이너는 문제의 본질을 시각적으로 명료하게 드러내 소비자가 정보를 스스로 판단하도록 돕는 역할을 할 수 있습니다. 예를 들어 의류 폐기물의 규모를 상징적 이미지나 단계별 인포그래픽으로 제공해 문제 인식을 직관적으로 높일 수 있습니다. 과도한 자극 대신 사실 기반의 시각화를 우선하여 신뢰와 비판적 인식을 동시에 확보하는 것이 중요하다고 생각합니다.",
+                parentId: "4"
+            },
+            {
+                id: "5",
+                text: "음악 방송 제작에서 음향 선택 기준을 설정했다고 되어 있습니다. 그 기준이 시각 작업의 톤앤매너 설정에 어떤 영향을 주었나요?",
+                keywords: "음향 선택, 분위기, 속도, 감정의 결, 시각 작업, 톤앤매너, 차분한 음악, 여백, 템포, 대비, 감정 구조, 시각 요소",
+                answer: "음향 선택 시 분위기·속도·감정의 결을 기준으로 삼았던 경험은 시각 작업에서도 동일하게 적용되었습니다. 차분한 음악은 여백이 많은 디자인으로, 템포가 빠른 음악은 대비가 강한 디자인으로 자연스럽게 연결되었습니다. 이 과정에서 '톤앤매너'는 단순한 스타일이 아니라 감정의 흐름을 설계하는 과정이라는 것을 이해했고, 이후 작업에서도 감정 구조를 먼저 설정한 뒤 시각 요소를 조절하는 방식으로 확장되었습니다.",
+                parentId: null
+            },
+            {
+                id: "5-1",
+                text: "시각과 청각 모두에서 적용되는 '리듬'이라는 개념을 본인의 언어로 설명해 보세요.",
+                keywords: "리듬, 감각 요소, 반복, 변화, 긴장, 이완, 박자, 흐름, 선의 굵기, 색의 반복, 여백, 시선, 메시지, 디자인의 기본 원리",
+                answer: "저는 리듬을 감각 요소들이 반복과 변화를 통해 긴장과 이완을 조절하는 구조라고 이해합니다. 음악에서 박자가 흐름을 만든다면, 디자인에서는 선의 굵기 변화, 색의 반복, 여백의 조절 등이 리듬의 역할을 합니다. 잘 설계된 리듬은 시선을 자연스럽게 움직이고 메시지를 더 효과적으로 전달하기 때문에 디자인의 기본 원리라고 생각합니다.",
+                parentId: "5"
+            },
+            {
+                id: "6",
+                text: "팝업북 제작 과정에서 입체 구조를 설계했다고 기록되어 있습니다. 이 경험이 평면 디자인을 판단하는 기준에 어떤 영향을 주었나요?",
+                keywords: "팝업북, 공간적 깊이, 구조, 시각적 해석, 평면 디자인, 요소 간 거리, 층위, 시선 흐름, 작은 구조물, 정보의 우선순위, 크기 대비, 구조적 중심, 공간 감각, 화면의 안정성, 몰입감",
+                answer: "팝업북 제작을 통해 공간적 깊이와 구조가 시각적 해석에 어떤 영향을 주는지 명확하게 체감했습니다. 평면 디자인에서도 단순히 요소를 나열하는 것이 아니라, 요소 간 거리·층위·시선 흐름을 하나의 '작은 구조물'로 보게 되었습니다. 예를 들어 정보의 우선순위를 정할 때도 단순히 크기 대비만 활용하는 것이 아니라, 눈이 먼저 닿는 지점을 구조적 중심으로 설정하는 방식으로 작업하게 되었습니다. 이 경험은 평면 디자인에서도 공간 감각을 적극적으로 반영하게 해 주었고, 결과적으로 화면의 안정성과 몰입감을 높이는 기준으로 작용했습니다.",
+                parentId: null
+            },
+            {
+                id: "6-1",
+                text: "같은 내용을 3D 조형물로 재해석한다면 어떤 구조를 설계할 것 같나요?",
+                keywords: "팝업북, 펼쳐지는 순간, 의미, 움직임, 의미 전달, 특정 각도, 형태, 다층적 구조, 관람자, 작품을 둘러보기, 이동, 의미, 조형적 공간",
+                answer: "팝업북의 장점이 '펼쳐지는 순간에 의미가 드러나는 구조'였기 때문에, 3D 조형물에서도 움직임을 통한 의미 전달을 유지하고 싶습니다. 예를 들어 특정 각도에서만 온전히 보이거나, 가까이 다가가야 형태가 완성되는 다층적 구조를 설계할 것입니다. 이는 관람자가 단순히 바라보는 데서 그치지 않고, 작품을 둘러보거나 이동하는 과정에서 의미가 깊어지도록 하는 방식으로, 팝업북의 경험을 조형적 공간에 확장하는 개념이라고 생각합니다.",
+                parentId: "6"
+            },
+            {
+                id: "7",
+                text: "예술가 탐구 활동에서 사회·철학·정치와 예술을 연결해 분석한 것으로 기록되어 있습니다. 디자인 또한 '맥락을 해석하는 학문'이라고 볼 수 있다고 생각하나요?",
+                keywords: "디자인, 기능, 형태, 사회, 문화, 사용자, 맥락, 문제 해결, 포스터, 사회 분위기, 타깃의 감정, 메시지, 시대적 배경, 예술사, 사조, 맥락 해석, 시각적 언어",
+                answer: "디자인은 기능이나 형태를 만드는 것처럼 보이지만, 실제로는 사회·문화·사용자의 맥락을 읽고 문제 해결 방식을 제안하는 학문이라고 생각합니다. 예를 들어 포스터 하나를 디자인할 때도 사회 분위기, 타깃의 감정, 메시지가 놓인 시대적 배경을 고려해야 합니다. 이는 예술사에서 사조를 이해할 때 맥락을 분석하듯, 디자인 역시 맥락을 해석한 뒤 최적의 시각적 언어를 선택하는 과정이라고 봅니다. 따라서 디자인은 맥락 해석 능력이 핵심인 분야라고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "7-1",
+                text: "당신의 해석이 틀릴 수 있다는 가능성에 대해, 스스로 어떤 검증 방식을 사용하나요?",
+                keywords: "해석, 한쪽으로 치우침, 자료 조사, 서로 다른 시각, 출처, 병렬적 비교, 초안, 타인 피드백, 놓친 층위, 오해, 모의 테스트, 사용자, 해석, 의도, 방향 보정, 객관적 디자인 결정",
+                answer: "제가 해석한 맥락이 한쪽으로 치우치지 않았는지 확인하기 위해, 우선 자료 조사 단계에서 서로 다른 시각을 가진 출처를 병렬적으로 비교합니다. 또한 작업 초안 단계에서 타인 피드백을 받아 제가 놓친 층위나 오해의 가능성을 점검합니다. 마지막으로 사용자가 실제로 받아들이는 해석이 제 의도와 얼마나 일치하는지 모의 테스트를 해보며 방향을 보정합니다. 이런 과정을 통해 제 해석의 오류 가능성을 줄이고, 더 객관적인 디자인 결정을 내리려고 노력합니다.",
+                parentId: "7"
+            },
+            {
+                id: "8",
+                text: "영어 수행평가에서 다양한 사회·기술·정치 문제를 탐구했다고 기록되어 있습니다. 이 중 디자인과 가장 연결된다고 생각하는 주제를 하나 선택해 설명해 주세요.",
+                keywords: "AI 커버 제작, 저작권 문제, 기술 발전, 창작의 영역, 시각, 음향, 텍스트, 창작물, 권리, 디자인 분야, AI 기반 이미지 생성, 디자이너, 윤리적 기준, 투명성, 창작 환경, 디자인 노동",
+                answer: "제가 탐구한 주제 중 디자인과 가장 밀접하게 연결된 것은 'AI 커버 제작의 저작권 문제'라고 생각합니다. 이는 기술 발전이 창작의 영역을 재구성하는 대표적 사례이며, 시각·음향·텍스트가 결합된 창작물의 권리가 누구에게 귀속되는지에 대한 논의가 필요합니다. 디자인 분야에서도 AI 기반 이미지 생성이 확산되는 만큼, 디자이너가 윤리적 기준과 투명성을 갖고 작업해야 한다는 교훈을 얻었습니다. 이 주제는 앞으로의 창작 환경과 디자인 노동의 기준을 고민하는 데 중요한 지점이라고 느꼈습니다.",
+                parentId: null
+            },
+            {
+                id: "8-1",
+                text: "해당 주제를 기반으로 디자인 프로젝트를 만든다면 어떤 산출물을 만들겠습니까?",
+                keywords: "AI 제작물, 권리 구조, 인포그래픽, 모델 데이터, 학습 자료, 사용자 지시, AI 연산, 결합 구조, 찬반 논쟁, 권리의 배분 구조, 공정한 창작 환경",
+                answer: "AI 제작물의 권리 구조를 이해하기 쉽게 설명하는 인포그래픽 시리즈를 만들 것 같습니다. 예를 들어 'AI가 만든 이미지 속 실제 기여자는 누구인가?'라는 주제로, 모델 데이터·학습 자료·사용자 지시·AI 연산 과정 등을 시각적으로 분해해 결합 구조를 보여주는 방식입니다. 이를 통해 단순한 찬반 논쟁이 아니라 실제 권리의 배분 구조를 명확히 드러내고, 공정한 창작 환경을 조성하는 데 도움을 줄 수 있을 것이라고 생각합니다.",
+                parentId: "8"
+            },
+            {
+                id: "9",
+                text: "여러 작가와 사조를 탐구했다고 되어 있습니다. 디자인적 관점에서 가장 영향을 받은 작가 한 명을 선택해 설명해 주세요.",
+                keywords: "바바라 크루거, 텍스트, 이미지, 결합, 정서적 반응, 문자, 디자인의 주된 구성 요소, 메시지, 간결함, 타이포그래피, 문구 선택, 배치, 시각적 완성도",
+                answer: "제가 가장 크게 영향을 받은 작가는 바바라 크루거입니다. 그녀의 작업은 텍스트와 이미지를 결합해 단순한 설명을 넘어 강한 정서적 반응을 이끌어내는 방식이 특징인데, 이를 통해 '문자도 디자인의 주된 구성 요소가 될 수 있다'는 인식을 갖게 됐습니다. 특히 메시지의 간결함과 타이포그래피의 힘을 배우며, 이후 제 작업에서도 문구 선택과 배치가 시각적 완성도 못지않게 중요하다는 기준이 생겼습니다.",
+                parentId: null
+            },
+            {
+                id: "9-1",
+                text: "그 작가가 현재 사회 문제를 주제로 작업한다면 어떤 스타일로 표현할 것이라고 예상하나요?",
+                keywords: "바바라 크루거, 강한 메시지 중심 스타일, SNS 소비 구조, 알고리즘, 비판, 정보, 난무, 화면, 텍스트 박스, 차단, 강조, 사용자 정보 피로도, 조작 구조, 속도감, 정보 과잉",
+                answer: "바바라 크루거는 원래의 강한 메시지 중심 스타일을 유지하되, 현재의 사회 문제에서는 SNS 소비 구조나 알고리즘에 대한 비판을 중심으로 작업할 것이라고 생각합니다. 예를 들어 수많은 정보가 난무하는 화면을 단순한 텍스트 박스로 '차단'하거나 '강조'하는 방식으로 재구성함으로써, 사용자 정보 피로도와 조작 구조의 문제를 시각적으로 드러낼 수 있을 것 같습니다. 그녀의 스타일은 현대 사회의 속도감과 정보 과잉을 비판하는 데 적합하다고 느낍니다.",
+                parentId: "9"
+            },
+            {
+                id: "10",
+                text: "관찰력과 형태력이 우수하다는 평가가 있습니다. 이 능력이 디자인 문제 해결에 어떻게 연결된다고 보나요?",
+                keywords: "관찰력, 문제의 근본 원인, 사용자, 시선, 불편함, 형태력, 관찰, 표현, 미세한 구조 차이, 시각적, 설득력, 문제를 발견, 해결",
+                answer: "관찰력은 문제의 근본 원인을 정확히 찾아내는 데 필수적인 능력이라고 생각합니다. 예를 들어 사용자가 어떤 지점에서 시선이 멈추는지, 무엇을 불편해하는지 세밀히 관찰하면 디자인 해결 방향이 자연스럽게 드러납니다. 형태력은 이러한 관찰을 표현으로 연결하는 능력으로, 미세한 구조 차이를 시각적으로 설득력 있게 구현하는 데 도움을 줍니다. 두 능력이 결합되면 문제를 발견하는 과정과 해결하는 과정 모두에서 강점을 발휘할 수 있다고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "10-1",
+                text: "관찰력이 부족한 디자이너가 실제 작업에서 범할 수 있는 가장 큰 오류는 무엇이라고 보나요?",
+                keywords: "관찰력 부족, 사용자의 실제 문제, 피상적인 스타일링, 작은 요소, 왜곡, 불균형, 전체 완성도, 시각적 선택, 전체 메시지, 해결해야 할 문제, 잘못 정의",
+                answer: "관찰력이 부족하면 사용자의 실제 문제를 정확히 파악하지 못하고, 피상적인 스타일링만 반복하는 오류를 범할 수 있다고 생각합니다. 또한 작은 요소의 왜곡이나 불균형을 놓쳐 전체 완성도를 떨어뜨릴 가능성이 큽니다. 디자인은 시각적 선택 한 가지가 전체 메시지를 바꿀 수 있기 때문에, 관찰력 부재는 '해결해야 할 문제를 잘못 정의하는 것'이라는 치명적 오류로 이어질 수 있습니다.",
+                parentId: "10"
+            },
+            {
+                id: "11",
+                text: "바바라 크루거의 패러디 작업에서 사용한 문구는 강한 메시지를 담고 있지만, 누군가에게는 지나치게 단정적이거나 공격적으로 느껴질 수 있습니다. 학생은 그 위험성을 알고도 왜 그런 표현 방식을 선택했나요?",
+                keywords: "강한 메시지, 단정적, 공격적, 위험성, 편견 문제, 부드러운 표현, 구조적 편견, 특정 대상, 개인, 비난, 맥락적 안전장치",
+                answer: "저는 메시지가 강하게 받아들여질 수 있다는 점을 알고 있었습니다. 하지만 제가 다루고자 한 편견 문제는 부드러운 표현만으로는 주제가 충분히 전달되지 않을 가능성이 있다고 판단했습니다. 다만 공격적으로 비치지 않도록 특정 대상을 지목하는 방식이 아니라, 구조적 편견을 드러내는 방향으로 문구를 구성했습니다. 문제의 핵심을 드러내기 위해 강한 톤이 필요하다고 생각했지만, 개인을 향한 비난이 되지 않도록 맥락적 안전장치를 두고 작업했습니다.",
+                parentId: null
+            },
+            {
+                id: "11-1",
+                text: "그럼에도 불구하고 \"표현이 과하다, 학생의 디자인이 또 다른 편견을 만들 수도 있다\"는 비판이 나온다면 어떻게 설명하겠습니까?",
+                keywords: "표현의 강도, 맥락, 특정 사람, 공격, 편견 구조, 일상, 반복, 개인 지칭, 상황 중심, 문구, 시각적 충격, 최소한, 목적, 방식, 편견 재생산",
+                answer: "저는 표현의 강도가 아니라 맥락이 가장 중요하다고 생각합니다. 제 작업은 특정 사람을 공격하려는 의도가 아니라, 우리가 일상에서 반복적으로 경험하는 편견 구조를 드러내기 위한 것이었습니다. 또 편견을 조장할 위험을 줄이기 위해 개인 지칭이 아닌 상황 중심의 문구로 조정했고, 시각적 충격 또한 최소한의 범위에서만 사용했습니다. 목적과 방식 모두에서 편견 재생산을 피하기 위한 장치를 설치했다고 설명하겠습니다.",
+                parentId: "11"
+            },
+            {
+                id: "12",
+                text: "3학년 달력 프로젝트에서 학생은 12명의 작가를 선택했습니다. 하지만 이는 \"정보가 너무 많아 산만하다\"는 평가도 가능할 텐데, 왜 12명을 모두 다루는 방식이 필요했다고 생각하나요?",
+                keywords: "12명의 작가, 시대, 스타일, 시각 언어, 시대 설명, 월별 연작, 시각문화, 변화, 시간 흐름, 작가 수, 특정 사조, 편중, 변화의 폭, 다양성, 흐름",
+                answer: "제가 선택한 작가들은 시대와 스타일이 모두 다르지만, 공통적으로 시각 언어를 통해 시대를 설명한다는 특징을 가지고 있었습니다. 월별 연작 형태로 보여주면 시각문화가 어떻게 변화해 왔는지를 시간 흐름처럼 제시할 수 있다고 판단했습니다. 작가 수를 줄이면 특정 사조에만 편중되어 변화의 폭이 축소될 수 있기에, 12명은 단순한 나열이 아니라 다양성과 흐름을 동시에 보여주는 데 필요한 구성이라고 생각했습니다.",
+                parentId: null
+            },
+            {
+                id: "12-1",
+                text: "그렇다면 12명이 아니라 3명만 선택해도 동일한 메시지를 만들 수 있다고 보나요? 아니라면 이유는 무엇인가요?",
+                keywords: "3명, 극적인 대비, 미세한 변화, 사조 간 연결성, 예술사 흐름, 연속성, 작가 수, 변화의 결, 단절, 시대 간 흐름, 자연스러운 전환",
+                answer: "3명만 선택한다면 극적인 대비는 보여줄 수 있지만, 미세한 변화나 사조 간 연결성은 충분히 드러나지 않는다고 생각합니다. 예술사 흐름은 연속성이 중요한데, 작가 수가 줄어드는 순간 변화의 결이 단절될 위험이 있습니다. 저는 시대 간 흐름을 자연스러운 전환처럼 보여주고 싶었기 때문에 12명이 필요했습니다.",
+                parentId: "12"
+            },
+            {
+                id: "13",
+                text: "민화 재해석 작업에서 학생은 전통적 요소를 유지하면서도 변형했다고 기록되어 있습니다. 하지만 일부 사람들은 이를 '전통의 순수성을 해치는 행위'라고 볼 수도 있습니다. 이런 비판에 대해 학생은 어떻게 설명하겠습니까?",
+                keywords: "전통, 과거의 형태, 보존, 시대, 해석, 변화, 전통의 본질, 원형의 상징 의미, 색채, 구도, 표현 방식, 현대적 변형, 원래 의미 구조, 현대 사회, 맥락, 계승, 변용, 균형",
+                answer: "저는 전통이 단순히 과거의 형태를 보존하는 데서 끝나는 것이 아니라, 시대에 따라 해석이 변화해 온 과정 자체가 전통의 본질이라고 생각했습니다. 그래서 원형의 상징 의미는 온전히 유지하고, 색채나 구도 같은 표현 방식만 현대적으로 변형했습니다. 저는 원래 의미 구조를 훼손하지 않고 현대 사회의 맥락으로 확장하는 방식으로 접근했기 때문에, 전통의 순수성을 해친 것이 아니라 계승과 변용 모두를 균형 있게 고려했다고 말씀드릴 수 있습니다.",
+                parentId: null
+            },
+            {
+                id: "13-1",
+                text: "그럼 \"그런 해석도 결국 학생의 주관적 판단이다\"라는 비판이 나오면 어떻게 대응하겠습니까?",
+                keywords: "해석, 주관적, 문헌, 전통적 도상, 의미, 다각도, 조사, 요소, 유지, 변형, 기준, 명확, 원형의 정신, 장치, 논리적 설득, 근거 기반의 재해석",
+                answer: "해석이 주관적일 수 있다는 점은 인정합니다. 그렇기 때문에 저는 작업 과정에서 전통적 도상의 의미를 문헌을 통해 다각도로 조사했고, 어떤 요소를 유지하고 어떤 요소를 변형했는지 기준을 명확히 정했습니다. 또한 변형 과정에서 원형의 정신을 훼손하지 않기 위한 장치들을 설명할 수 있기 때문에, 제 작업이 단순한 주관적 변형이 아니라 '근거 기반의 재해석'이라는 점을 논리적으로 설득할 자신이 있습니다.",
+                parentId: "13"
+            },
+            {
+                id: "14",
+                text: "음악 방송 제작에서 학생은 감정·속도·분위기를 기준으로 음향을 선택했다고 했습니다. 하지만 이런 감정선 중심 접근은 시각 디자인을 오히려 경직시키는 위험이 있다는 지적도 있습니다. 학생은 어떻게 생각하나요?",
+                keywords: "감정선, 디자인, 제한, 방향성, 명확, 기준, 작업, 시각적 통일성, 사용자 피드백, 맥락 분석, 유연, 조정, 절대적인 기준, 중심, 출발점",
+                answer: "저는 감정선이 디자인을 제한한다기보다는 방향성을 명확히 해준다고 생각합니다. 기준 없이 작업하면 시각적 통일성을 잃기 쉽기 때문에, 감정선은 처음 방향을 잡아주는 중요한 장치였습니다. 다만 감정선을 절대적인 기준으로 삼는 것이 아니라, 작업 과정에서 사용자 피드백이나 맥락 분석을 통해 유연하게 조정했습니다. 결국 감정선은 디자인을 좁히는 틀이 아니라 중심을 잡아주는 출발점이라고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "14-1",
+                text: "그렇다면 감정선이 잘못 설정되었을 때 전체 작업이 틀어지는 위험은 어떻게 통제했나요?",
+                keywords: "감정선, 여러 버전, 과도하게 감정적, 극단적, 방향, 검토, 초안, 시각적 결과물, 비교, A/B 테스트, 메시지, 사용자 경험, 적합, 수정, 변수, 과정, 점검",
+                answer: "저는 초기에 여러 버전의 감정선을 시도하면서 과도하게 감정적이거나 극단적인 방향으로 치우치지 않도록 검토했습니다. 또한 초안 단계에서 시각적 결과물을 비교하는 A/B 테스트를 진행해 감정선이 메시지와 사용자 경험에 적합한지 확인했습니다. 감정선은 수정이 가능한 변수라고 보고, 과정마다 점검해 문제 가능성을 줄였습니다.",
+                parentId: "14"
+            },
+            {
+                id: "15",
+                text: "패스트 패션을 갈등론으로 분석했다고 했는데, 갈등론은 종종 '과하게 비판적 관점'이라는 지적을 받습니다. 학생의 시각도 너무 비판적으로 보일 수 있지 않을까요?",
+                keywords: "갈등론, 문제의 구조적 측면, 도구, 전체 시각, 비판적, 소비자 심리, 생산 효율성, 브랜드 전략, 관점, 비교, 균형적 판단",
+                answer: "저는 갈등론을 문제의 구조적 측면을 파악하는 도구 중 하나로 사용했을 뿐이며, 전체 시각이 비판적이라는 뜻은 아닙니다. 갈등론만으로 분석을 한 것이 아니라 소비자 심리, 생산 효율성, 브랜드 전략 등 다양한 관점도 함께 비교했습니다. 갈등론은 문제의 한 단면을 이해하는 출발점이었고, 제가 내린 결론은 여러 관점을 통합한 균형적 판단이었습니다.",
+                parentId: null
+            },
+            {
+                id: "15-1",
+                text: "그렇다면 갈등론만으로는 설명이 어려운 패스트 패션의 측면을 하나 말해보세요.",
+                keywords: "갈등론, 구조적 불평등, 개인, 패스트 패션, 선택, 동기, SNS 기반, 빠른 트렌드, 소비, 미시적 요소, 소비문화 연구, 상징적 상호작용론, 관점, 분석",
+                answer: "갈등론은 구조적 불평등을 드러내는 데 강점이 있지만, 개인이 패스트 패션을 선택하는 동기나 SNS 기반의 빠른 트렌드 소비 등 미시적 요소까지 설명하기엔 한계가 있습니다. 이런 부분은 소비문화 연구나 상징적 상호작용론 등 다양한 관점과 함께 분석해야 이해가 더 깊어진다고 생각합니다.",
+                parentId: "15"
+            },
+            {
+                id: "16",
+                text: "영어 수행평가에서 학생은 세계 건축물의 의미를 분석했다고 기록되어 있습니다. 하지마 누군가는 이를 '전문가 글의 요약' 수준에 불과했다고 비판할 수도 있습니다. 이 비판에 대해 어떻게 답하겠습니까?",
+                keywords: "건축물, 구조, 특징, 요약, 사회적 의미, 문화적 배경, 역사적 맥락, 연결, 해석, 특정 양식, 권위, 상징, 공동체 가치, 구현, 관점, 재구성, 분석",
+                answer: "저는 단순히 건축물의 구조나 특징을 요약한 것이 아니라, 그 구조가 지니는 사회적 의미·문화적 배경·역사적 맥락을 연결해 해석하려고 노력했습니다. 예를 들어 특정 양식이 권위를 상징하거나 공동체 가치를 구현하는 방식 등을 제 관점에서 재구성했습니다. 단순한 번역이 아니라, 의미 구조를 다시 배열한 분석이었다고 설명할 수 있습니다.",
+                parentId: null
+            },
+            {
+                id: "16-1",
+                text: "그렇다면 건축물을 '디자인 언어'로 번역할 때 학생은 무엇을 가장 먼저 해석해야 한다고 보나요?",
+                keywords: "건축물 해석, 공간의 기능, 맥락, 건축, 경험, 구조, 시각 디자인, 언어, 사용자 경험",
+                answer: "저는 건축물 해석의 출발점을 공간의 기능과 맥락이라고 생각합니다. 건축이 어떤 경험을 만들고 누구를 위한 구조인지 이해해야 시각 디자인에서도 적절한 언어를 선택할 수 있습니다. 이런 관점에서 건축은 시각 디자인과 마찬가지로 사용자 경험을 기반으로 한다고 볼 수 있습니다.",
+                parentId: "16"
+            },
+            {
+                id: "17",
+                text: "학생은 여러 과목에서 '작품 또는 시각 자료를 분석하는 활동'이 반복적으로 등장합니다. 학생이 생각하는 '좋은 분석'은 어떤 조건을 갖춰야 한다고 보나요?",
+                keywords: "결과 설명, 배경 이해, 시대적 맥락, 사회적 맥락, 관람자 시선, 작가의 의도, 관람자의 경험, 두 축의 균형, 사용자 경험",
+                answer: "저는 좋은 분석이란 결과를 설명하는 것이 아니라, 그 결과가 생겨난 배경을 이해하는 과정이라고 생각합니다.\n\n예를 들어 전시 감상 보고서를 작성할 때도 색이나 형태를 단순히 묘사하지 않고, 왜 그 구성과 구도가 선택되었는지를 작가의 시대적·사회적 맥락과 연결해 보려고 했습니다.\n\n또한 좋은 분석은 관람자의 시선이 작품에서 어떤 흐름으로 이동하는지까지 고려해야 한다고 느꼈습니다.\n\n그래서 저는 분석을 할 때 '작가의 의도'와 '관람자의 경험' 두 축이 균형을 이루도록 구조를 잡습니다.\n\n이 방식은 디자인에서도 적용되는데, 디자이너가 의도한 메시지와 사용자가 실제로 읽어내는 정보 사이의 간격을 줄이는 데 도움이 되기 때문입니다.",
+                parentId: null
+            },
+            {
+                id: "17-1",
+                text: "그렇다면 학생이 지금까지 했던 분석 중 \"지나치게 해석을 얹었다\"고 느낀 적은 없나요? 있었다면 어떤 지점이었나요?",
+                keywords: "해석 얹기, 개인적 관점, 의미 부여, 감정선, 확대 해석, 근거 축적, 작품 구조, 문헌 자료, 작가 인터뷰, 객관적 근거",
+                answer: "있었습니다. 처음에는 작품을 깊게 이해하고 싶다는 마음이 강해서, 제 관점에서 의미를 너무 많이 부여했던 적이 있습니다.\n\n예를 들어 특정 장면에서 제가 느낀 감정선을 작품 전체의 의도로 확대 해석한 적이 있었는데, 자료를 더 찾아보니 그 해석이 지나치게 개인적이었다는 걸 알았습니다.\n\n그때 경험을 통해 분석은 해석을 붙이는 일이 아니라, 근거를 축적하는 일이라는 것을 배웠습니다.\n\n그래서 이후에는 작품 자체의 구조와 문헌 자료, 작가 인터뷰 등 객관적 근거를 먼저 확보한 뒤 제 시각을 더하는 방식으로 접근하려고 노력했습니다.",
+                parentId: "17"
+            },
+            {
+                id: "18",
+                text: "학생은 학급 활동에서 '다른 친구들의 의견을 구조화해 정리해주는 역할'을 자주 맡은 것으로 보입니다. 시각 디자이너로서 이러한 경험이 어떤 강점으로 이어진다고 생각하나요?",
+                keywords: "의사소통 비용, 핵심 정보, 공통 지점, 정보 구조화, 시각적 정리, 공통 언어, 팀 작업, 협업",
+                answer: "저는 이 경험이 '의사소통 비용을 줄이는 능력'으로 이어진다고 생각합니다.\n\n친구들의 의견을 정리하는 과정에서 핵심이 아닌 정보를 걷어내고 공통 지점을 추출해야 하는데, 이 과정이 디자인에서의 정보 구조화와 매우 비슷했습니다.\n\n또 시각적 정리를 해보면 말로 설명했을 때 서로 다르게 이해했던 부분들이 한 번에 정리되는 경험을 자주 했습니다.\n\n이 때문에 저는 디자인을 단순히 꾸미는 작업이 아니라, 서로 다른 사람들의 관점을 한 화면에 담아 '공통 언어'를 만드는 일이라고 이해하게 됐습니다.\n\n팀 작업이 많은 디자인 분야에서는 이런 정리 능력이 협업의 흐름을 잡아주는 중요한 역할을 한다고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "18-1",
+                text: "그렇다면 의견을 정리하는 과정에서 충돌하는 의견 두 개가 있었다면, 학생은 어떤 기준으로 조율했나요?",
+                keywords: "충돌하는 의견, 대립되는 주장, 서로 다른 목적, 우선순위, 효율성, 표현의 다양성, 전체 목표, 프로젝트 목적",
+                answer: "저는 먼저 두 의견을 '대립되는 주장'이 아니라 '서로 다른 목적의 제안'으로 재구성했습니다.\n\n그렇게 보면 충돌처럼 보였던 문제도 사실은 서로 다른 우선순위를 갖고 있을 뿐이라는 점이 드러납니다.\n\n예를 들어 하나는 효율성 중심의 의견이고, 다른 하나는 표현의 다양성이 중요한 의견이라면, 두 요소가 어느 상황에서 더 가치가 있는지를 비교해보는 식으로 정리했습니다.\n\n이 기준을 바탕으로 전체 목표와 가장 일치하는 방향을 선택하면, 개인적 선호보다 프로젝트의 목적을 중심으로 결정할 수 있었습니다.",
+                parentId: "18"
+            },
+            {
+                id: "19",
+                text: "학생은 수행평가나 발표 과제에서 '자료를 재구성하는 능력'이 돋보였다는 평가가 있습니다. 자료 재구성에서 학생이 가장 중요하게 생각하는 기준은 무엇인가요?",
+                keywords: "정보의 입체성, 정보 나열, 전달력, 각도, 시간 흐름, 관점 대비, 사용자 위치, 관계, 새로운 구조, 새로운 관점",
+                answer: "저는 자료 재구성에서 가장 중요한 기준을 '정보의 입체성'이라고 생각합니다.\n\n그냥 정보만 나열하면 전달력이 떨어지기 때문에, 정보를 어떤 각도에서 보여줘야 독자가 제대로 이해하는지 먼저 고민합니다.\n\n예를 들어 하나의 자료를 시간 흐름, 관점 대비, 사용자 위치 등 여러 축으로 나눠보면 메시지가 더 선명해지는 경우가 많았습니다.\n\n또 과제에서 정보를 단순히 요약하는 대신, 기존 자료에서 드러나지 않던 관계를 묶어 새로운 구조로 보여주는 방식을 자주 사용했습니다.\n\n이 과정이 시각 디자인에서 말하는 '새로운 관점 제시'와 일맥상통한다고 생각합니다.",
+                parentId: null
+            },
+            {
+                id: "19-1",
+                text: "그런데 자료를 재구성하다 보면 원 자료의 맥락이 손상될 위험도 있습니다. 학생은 이를 어떻게 방지했나요?",
+                keywords: "원 자료의 목적, 타깃, 자료를 만든 사람의 의도, 상황, 문제 해결, 개념 간의 관계, 중심 항목, 주변 정보, 의미의 핵심",
+                answer: "저는 원 자료의 목적과 타깃을 가장 먼저 분석했습니다.\n\n자료를 만든 사람의 의도, 어떤 상황에서 쓰였는지, 어떤 문제를 해결하기 위한 것인지 파악한 뒤 재구성을 시작했습니다.\n\n또 자료 속 개념 간의 관계가 바뀌지 않도록 중심 항목들을 고정해두고, 주변 정보만 재배치하는 방식을 사용했습니다.\n\n이렇게 하면 구조는 바뀌지만 의미의 핵심은 유지할 수 있어 맥락 손상 위험을 줄일 수 있었습니다.",
+                parentId: "19"
+            },
+            {
+                id: "20",
+                text: "학생은 진로 탐색 과정에서 '미래 사회에서 디자인이 어떤 역할을 할지' 고민한 흔적이 여러 곳에 남아 있습니다. 학생은 앞으로 디자인의 핵심 역할이 무엇이라고 생각하나요?",
+                keywords: "정보와 사람 사이의 간극, 기술 발전, 정보 접근, 사용자 언어, 번역자, 경험의 구조, 시각화, 복잡한 정보, 공평한 전달",
+                answer: "저는 앞으로 디자인의 핵심 역할은 '정보와 사람 사이의 간극을 줄이는 일'이라고 생각합니다.\n\n기술이 빠르게 발전할수록 사람들이 접해야 할 정보는 많아지는데, 이 정보가 모두 사용자에게 친절한 형태로 제공되는 것은 아닙니다.\n\n그래서 디자이너는 기술과 사용자의 언어를 연결해주는 '번역자' 같은 역할을 해야 한다고 생각합니다.\n\n저는 이를 단순 시각화가 아니라 '경험의 구조를 설계하는 일'로 이해합니다.\n\n디자인이 복잡한 정보를 누구나 접근할 수 있는 형태로 재구성할 때, 기술의 혜택이 더 많은 사람들에게 공평하게 전달될 수 있다고 믿습니다.",
+                parentId: null
+            },
+            {
+                id: "20-1",
+                text: "그렇다면 기술 발전 속도가 디자인보다 더 빠르게 변할 때, 학생은 어떤 태도로 대응할 것 같나요?",
+                keywords: "기술 추격, 사용자의 변화, 사용자 행동, 사용자 감정, 변화의 흐름, 본질 유지",
+                answer: "저는 기술을 모두 따라잡으려 하기보다, 기술이 만들어내는 '사용자의 변화'를 먼저 관찰할 것 같습니다.\n\n기술 자체는 매년 바뀌지만, 그 기술이 사용자의 행동이나 감정에 어떤 변화를 일으키는지는 더 큰 흐름으로 나타나기 때문입니다.\n\n그래서 기술을 추격하는 디자이너가 아니라, 사용자 변화를 가장 먼저 감지하고 그에 맞는 구조를 설계하는 디자이너가 되고 싶습니다.\n\n이 태도가 오히려 변화 속도에 휘둘리지 않고 본질을 유지하는 방법이라고 생각합니다.",
+                parentId: "20"
+            },
+            {
+                id: "21",
+                text: "학생은 여러 과목에서 '맥락을 읽고 시각적 결론을 도출하는 능력'을 보여왔습니다. 그런데 맥락 해석은 항상 정답이 있는 영역은 아닙니다. 학생은 '애매한 상황'에서 어떻게 디자인적 결정을 내리나요?",
+                keywords: "애매한 상황, 문제의 핵심, 단순화, 정보 비중, 사용자 행동, 직접적 영향, 우선순위, 관찰 자료, 사용자 피드백, 반복적 패턴, 근거, 의도한 메시지, 모의 시나리오, 검증",
+                answer: "저는 애매한 상황일수록 먼저 문제의 핵심을 단순화하는 과정을 거칩니다.\n\n모든 정보가 같은 비중을 가지는 것처럼 보일 때, 실제로 사용자의 행동에 직접적인 영향을 주는 요인이 무엇인지 분리해서 우선순위를 다시 설정합니다.\n\n그 다음에는 관찰 자료와 사용자 피드백 중 서로 일치하는 지점을 찾습니다.\n\n완전히 명확하지 않더라도, 반복적으로 나타나는 패턴에서 결정의 근거를 확보할 수 있습니다.\n\n그리고 마지막에는 제가 의도한 메시지와 그 결정을 적용했을 때의 경험이 얼마나 자연스러운지 모의 시나리오를 구성해 검증합니다.\n\n이 과정을 거치다 보면 애매한 상황도 '근거가 있는 선택지'로 좁혀지고, 디자인적 판단을 더 명확하게 내릴 수 있었습니다.",
+                parentId: null
+            },
+            {
+                id: "21-1",
+                text: "만약 학생의 판단이 실제 사용자 반응과 크게 달랐던 경험이 있다면, 그때 어떤 수정 과정을 거쳤나요?",
+                keywords: "사용자 반응, 문제 정의, 불편함, 관찰, 전제한 흐름, 행동 패턴, 초입 구조, 재설계, 사용자를 따라가는 감각",
+                answer: "실제 사용자 반응과 다른 결과가 나왔던 경험이 있었는데, 그때는 먼저 제가 설정했던 '문제 정의'부터 다시 점검했습니다.\n\n사용자가 어떤 지점에서 불편함을 느꼈는지 관찰해보니, 제가 전제한 흐름과 사용자의 자연스러운 행동 패턴이 조금 달랐습니다.\n\n그래서 디자인 요소 전체를 바꾸기보다, 사용자가 처음 마주하는 초입 구조만 재설계해 흐름을 다시 자연스럽게 연결했습니다.\n\n이 경험은 디자인에서 가장 중요한 것은 '사용자를 따라가는 감각'이라는 점을 다시 깨닫게 해주었습니다.",
+                parentId: "21"
+            },
+            {
+                id: "22",
+                text: "학생 활동을 보면 '공간을 하나의 이야기처럼 바라보는 시각'이 자주 등장합니다. 학생이 생각하는 '이야기성 있는 공간'이란 정확히 어떤 공간인가요?",
+                keywords: "이야기성 있는 공간, 이동 과정, 감정 변화, 생각의 변화, 동선, 시각 요소, 흐름, 색, 형태, 정보의 위치, 서사적 역할, 서사 장치",
+                answer: "저는 이야기성 있는 공간이란, 사용자가 공간을 이동하는 과정에서 자연스럽게 감정이나 생각의 변화를 경험할 수 있는 구조를 가진 공간이라고 생각합니다.\n\n예를 들어 학교 공간을 재구성할 때도, 단순히 기능을 나누는 것이 아니라 동선을 따라 보이는 시각 요소들이 어떤 흐름을 만들지 먼저 그렸습니다.\n\n이 과정에서 색, 형태, 정보의 위치 같은 기본 요소들이 그냥 배치되는 것이 아니라, 서사적 역할을 갖도록 구성했습니다.\n\n그래서 저는 공간이 단순히 '비어 있는 장소'가 아니라, 사용자의 행동과 감정을 이끌어내는 하나의 서사 장치라고 이해하고 있습니다.",
+                parentId: null
+            },
+            {
+                id: "22-1",
+                text: "그렇다면 학생이 설계한 공간의 '서사 흐름'이 의도와 다르게 읽힐 위험은 어떻게 관리하나요?",
+                keywords: "서사 흐름, 의도, 사용자가 먼저 보는 곳, 시선 흐름, 이동 패턴, 관찰, 시각의 중심점, 색의 강약, 단일한 감정, 여러 해석, 여백, 사용자 경험의 다양성",
+                answer: "저는 공간 설계에서 가장 먼저 '사용자가 실제로 어디를 먼저 보는가'를 기준으로 서사를 설계했습니다.\n\n제가 의도한 흐름과 사용자의 눈이 따라가는 흐름이 다르면 메시지가 완전히 달라질 수 있기 때문입니다.\n\n그래서 초안 단계에서 항상 여러 사람의 이동 패턴을 관찰하고, 그 결과를 바탕으로 시각의 중심점이나 색의 강약을 조정했습니다.\n\n또 서사 구조를 단일한 감정이나 메시지로 제한하지 않고, 여러 해석이 가능한 여백을 일부러 남겨 사용자 경험의 다양성을 인정했습니다.",
+                parentId: "22"
+            },
+            {
+                id: "23",
+                text: "학생은 학업 전반에서 '비판적 시각'을 강조해왔습니다. 하지만 디자인에서는 때로는 '과도한 비판'이 창작을 방해하기도 합니다. 학생은 비판과 창작 사이의 균형을 어떻게 유지하나요?",
+                keywords: "비판적 시각, 과도한 비판, 창작 방해, 비판의 방향, 문제 해결, 문제점, 개선, 비판적 사고, 작업의 목적, 평가, 창작, 방향 구체화",
+                answer: "저는 비판을 출발점으로 삼되, 비판이 창작을 방해하지 않도록 '비판의 방향'을 문제 해결 쪽으로 고정합니다.\n\n예를 들어 분석 과정에서 잘못된 부분만 찾아내면 작업이 멈추기 쉬운데, 저는 발견한 문제점을 '어떤 방식으로 개선할 수 있을까'라는 질문으로 자연스럽게 전환합니다.\n\n또 비판적 사고가 과해질 때는 작업의 목적을 다시 점검하고, 지금 단계에서 필요한 것은 '평가'인지 '창작'인지 구분합니다.\n\n이렇게 하면 비판이 작업을 멈추게 하는 힘이 아니라, 방향을 더 구체화하는 도구가 됩니다.",
+                parentId: null
+            },
+            {
+                id: "23-1",
+                text: "그렇다면 학생에게 '비판이 오히려 창작을 망칠 뻔한 순간'이 있었다면, 구체적으로 어떤 상황이었나요?",
+                keywords: "비판이 창작을 망침, 단점, 아이디어 확장, 가능성, 형태, 색, 실험, 비판이 필요한 시기, 자유로운 시도",
+                answer: "초기에 디자인 초안을 만들 때, 제 스스로 단점만 계속 보게 되는 바람에 아이디어가 확장되지 못한 적이 있었습니다.\n\n그때 지도 선생님께서 '지금 단계에서는 정답을 찾는 시기가 아니라 가능성을 넓히는 시기'라고 조언해 주셨습니다.\n\n그 말을 듣고 나서 비판을 잠시 멈추고, 먼저 형태나 색을 자유롭게 실험해보는 과정을 넣었더니 오히려 더 좋은 결과를 얻을 수 있었습니다.\n\n이 경험 이후에는 비판이 필요한 시기와 자유로운 시도를 해야 하는 시기를 명확히 구분하게 되었습니다.",
+                parentId: "23"
+            },
+            {
+                id: "24",
+                text: "학생부에 따르면 학생은 다양한 사회·문화적 소재를 시각적으로 해석한 경험이 많습니다. 학생은 '사회적 문제'를 다룰 때 가장 조심해야 하는 시각적 오류는 무엇이라고 보나요?",
+                keywords: "사회적 문제, 시각적 오류, 문제 단순화, 특정 집단, 오해, 편견, 정보 압축, 이미지 선택, 문제의 구조, 이해관계자, 편향, 균형",
+                answer: "저는 사회적 문제를 다룰 때 가장 조심해야 하는 오류를 '문제를 단순화해 특정 집단을 오해하게 만드는 것'이라고 생각합니다.\n\n시각 디자인은 한 번에 많은 정보를 압축해서 전달하기 때문에, 작은 이미지 선택 하나도 특정 집단에 대한 편견을 강화할 수 있습니다.\n\n그래서 저는 사회적 문제를 다룰 때는 먼저 그 문제의 구조와 다양한 이해관계자를 최대한 세밀하게 정리합니다.\n\n또 메시지가 어느 집단의 경험을 배제하거나 단정 짓지 않는지 점검하기 위해 사용자의 입장에서 여러 관점을 모의해보는 과정을 거칩니다.\n\n이런 방식으로 메시지가 편향되지 않도록 균형을 잡으려고 노력합니다.",
+                parentId: null
+            },
+            {
+                id: "24-1",
+                text: "그렇다면 학생은 사회적 메시지를 담은 디자인에서 '중립성'이 가능하다고 보나요?",
+                keywords: "중립성, 완전한 중립성, 선택, 관점, 공정성, 특정 집단, 해, 사실 기반, 문제의 구조, 다양한 사용자 관점, 왜곡, 공정한 표현",
+                answer: "저는 완전한 중립성은 어렵다고 생각합니다.\n\n디자인은 선택의 연속이고, 선택에는 관점이 자연스럽게 포함되기 때문입니다.\n\n하지만 저는 완전한 중립성보다는 '공정성'을 추구할 수 있다고 생각합니다.\n\n즉, 특정 집단에 불필요한 해를 주지 않으면서 문제의 핵심을 사실 기반으로 드러내는 태도입니다.\n\n그래서 저는 중립을 목표로 하기보다, 문제의 구조를 정확히 드러내고 다양한 사용자 관점에서도 왜곡 없이 읽힐 수 있는 공정한 표현을 목표로 작업합니다.",
+                parentId: "24"
+            },
+            {
+                id: "25",
+                text: "학생은 여러 과목에서 깊이 있는 글쓰기와 설명 능력을 보여주었습니다. 그런데 디자인은 '말보다 형태로 설명하는 분야'라고도 합니다. 학생은 글쓰기 능력이 디자인에 어떻게 기여한다고 보나요?",
+                keywords: "글쓰기 능력, 디자인의 본질, 작업의 목적, 언어로 정리, 시각적 선택, 근거 있는 결정, 사용자 경험, 구조화, 메시지의 핵심, 문장으로 규정, 방향성, 사고 도구",
+                answer: "저는 글쓰기가 디자인의 본질을 명확히 하는 데 중요한 역할을 한다고 생각합니다.\n\n글쓰기를 통해 작업의 목적을 언어로 정리하면, 시각적 선택들이 감정이나 스타일이 아니라 '근거 있는 결정'이 됩니다.\n\n또 글쓰기는 제가 어떤 사용자 경험을 목표로 하는지 구조화하는 과정이기도 합니다.\n\n예를 들어 글을 쓰면서 표현하려는 메시지의 핵심을 문장으로 규정하면, 시각 요소를 고를 때도 흔들림이 적습니다.\n\n그래서 저는 글쓰기를 단순한 부가 활동이 아니라, 디자인의 방향성을 결정하는 사고 도구로 이해하고 있습니다.",
+                parentId: null
+            },
+            {
+                id: "25-1",
+                text: "그렇다면 글을 너무 많이 쓰다 보면 오히려 시각적 상상력이 제한될 위험은 없나요?",
+                keywords: "글쓰기, 시각적 상상력, 제한, 설계도, 방향, 세부 시각적 해석, 자유롭게 변형, 여백, 핵심 메시지, 감정의 흐름, 문장으로 고정, 색감, 형태, 구도, 실험, 상상력",
+                answer: "그 위험이 있다는 점을 저도 경험을 통해 느꼈습니다.\n\n그래서 저는 글쓰기가 '설계도'가 되는 것을 경계했고, 글은 방향만 잡고 세부 시각적 해석은 자유롭게 변형할 수 있도록 여백을 두는 방식을 선택했습니다.\n\n예를 들어 핵심 메시지나 감정의 흐름만 문장으로 고정하고, 색감·형태·구도 같은 시각 요소는 실험을 통해 새롭게 발견하려고 했습니다.\n\n이렇게 하면 글쓰기의 장점은 유지하면서도 상상력이 줄어드는 위험은 피할 수 있었습니다.",
+                parentId: "25"
+            },
+            {
+                id: "26",
+                text: "1학년 때 레트로 디자인이 시간이 지난 뒤 다시 매력적으로 보이는 이유를 '세대별 감정 경험의 차이'와 '사회적 불안의 보상 심리'와 연결해 해석했습니다. 그렇다면 학생은 레트로 디자인이 단순한 복고가 아니라 '새로운 창작 방식'이 될 수 있다고 보나요?",
+                keywords: "레트로 디자인, 복고, 새로운 창작 방식, 과거 양식, 세대별 감정 경험, 시대적 맥락, 새로운 의미, 기성세대, 추억, 청소년, 신선함, 새로운 해석, 재현, 선택적 재구성, 창의적 영역",
+                answer: "저는 레트로 디자인이 과거 양식을 그대로 반복하는 것이 아니라, 세대별 감정 경험과 시대적 맥락이 결합해 '새로운 의미를 만들어내는 창작 방식'이라고 생각합니다.\n\n제가 탐구하면서 알게 된 것은 레트로 디자인이 기성세대에게는 추억을, 청소년에게는 오히려 신선함을 준다는 점이었는데, 이 두 감정이 동시에 존재하면서 새로운 해석이 생겨난다는 점이었습니다.\n\n그래서 저는 앞으로 레트로 디자인이 단순한 재현이 아니라, 과거 양식의 특징적인 요소를 선택적으로 재구성하는 방식으로 더 창의적인 영역으로 확장된다고 보았습니다.",
+                parentId: null
+            },
+            {
+                id: "26-1",
+                text: "그렇다면 '시간이 오래 지나야만 아름다움이 된다'는 학생의 경험적 관찰은 디자인 분야에서 어떤 의미를 가진다고 생각하나요?",
+                keywords: "시간, 아름다움, 경험적 관찰, 유행, 촌스럽게, 오래 지난 디자인, 새롭고 아름답게, 문화적 거리, 시대의 가치관, 감성, 응축, 문화 상징, 모방, 시대적 감정, 가치, 축적, 이미지 재탄생, 트렌드, 시대를 다시 읽어내는 디자인",
+                answer: "제가 활동에서 흥미로웠던 점은 유행이 조금 지난 디자인은 촌스럽게 느껴지지만, 아주 오래 지난 디자인은 오히려 새롭고 아름답게 느껴진다는 점이었습니다.\n\n저는 이를 '문화적 거리'라고 해석했는데, 시간이 충분히 지나면 그 시대의 가치관이나 감성이 응축돼 하나의 문화 상징처럼 인식된다는 의미입니다.\n\n그래서 디자이너는 단순히 과거를 모방하는 것이 아니라, 시대적 감정과 가치가 어떻게 축적되어 하나의 이미지로 재탄생하는지를 이해해야 한다고 생각합니다.\n\n이런 관점을 갖고 작업하면 트렌드를 좇는 디자인이 아니라 시대를 다시 읽어내는 디자인을 할 수 있을 것이라고 느꼈습니다.",
+                parentId: "26"
+            }
+        ];
+
+        // 전역 변수
+        let currentMode = "sequential";
+        let currentIndex = 0;
+        let currentQuestionSet = [];
+        let bookmarkedQuestions = new Set();
+        let timerInterval = null;
+        let seconds = 0;
+        let isTimerRunning = false;
+
+        // 세트 질문 그룹화 함수
+        function groupQuestions(questions) {
+            const groups = [];
+            const questionMap = new Map();
+            
+            // 모든 문제을 맵에 저장
+            questions.forEach(q => {
+                questionMap.set(q.id, q);
+            });
+
+            // 부모가 없는 문제들을 찾아서 그룹 생성
+            questions.forEach(q => {
+                if (!q.parentId) {
+                    const group = [q];
+                    // 해당 문제의 서브 문제들 찾기
+                    questions.forEach(subQ => {
+                        if (subQ.parentId === q.id) {
+                            group.push(subQ);
+                        }
+                    });
+                    groups.push(group);
+                }
+            });
+
+            return groups;
+        }
+
+        // 문제 순서 설정
+        function setQuestionOrder() {
+            const allQuestions = questionsData;
+            
+            if (allQuestions.length === 0) {
+                currentQuestionSet = [];
+                return;
+            }
+
+            const questionGroups = groupQuestions(allQuestions);
+
+            switch (currentMode) {
+                case "sequential":
+                    // 번호순: 그룹을 순서대로 펼치기
+                    currentQuestionSet = [];
+                    questionGroups.forEach(group => {
+                        currentQuestionSet.push(...group);
+                    });
+                    break;
+
+                case "reverse":
+                    // 역순: 그룹을 역순으로, 각 그룹 내부는 순서 유지
+                    currentQuestionSet = [];
+                    for (let i = questionGroups.length - 1; i >= 0; i--) {
+                        currentQuestionSet.push(...questionGroups[i]);
+                    }
+                    break;
+
+                case "random":
+                    // 랜덤: 그룹들을 랜덤하게 섞되, 그룹 내부는 순서 유지
+                    const shuffledGroups = [...questionGroups];
+                    for (let i = shuffledGroups.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [shuffledGroups[i], shuffledGroups[j]] = [shuffledGroups[j], shuffledGroups[i]];
+                    }
+                    currentQuestionSet = [];
+                    shuffledGroups.forEach(group => {
+                        currentQuestionSet.push(...group);
+                    });
+                    break;
+
+                case "bookmark":
+                    // 북마크: 북마크된 문제만 표시
+                    currentQuestionSet = allQuestions.filter(q => bookmarkedQuestions.has(q.id));
+                    break;
+            }
+
+            if (currentIndex >= currentQuestionSet.length) {
+                currentIndex = 0;
+            }
+        }
+
+        // 답변을 한 줄로 변환하는 함수
+        function formatAnswer(answer) {
+            if (!answer) return '답변 없음';
+            return answer.replace(/\n\n/g, ' ').replace(/\n/g, ' ').trim();
+        }
+
+        // 현재 세트의 모든 문제 가져오기
+        function getCurrentSet() {
+            if (currentQuestionSet.length === 0) return [];
+            
+            const currentQuestion = currentQuestionSet[currentIndex];
+            const set = [currentQuestion];
+            
+            // 현재 문제가 세트의 첫 번째 문제인 경우, 서브 문제 찾기
+            if (!currentQuestion.parentId) {
+                const subQuestions = currentQuestionSet.filter(q => q.parentId === currentQuestion.id);
+                set.push(...subQuestions);
+            } else {
+                // 현재 문제가 서브 문제인 경우, 부모와 형제들 찾기
+                const parentId = currentQuestion.parentId;
+                const parent = currentQuestionSet.find(q => q.id === parentId);
+                if (parent) {
+                    const siblings = currentQuestionSet.filter(q => q.parentId === parentId);
+                    return [parent, ...siblings];
+                }
+            }
+            
+            return set;
+        }
+
+        // 세트 단위로 인덱스 찾기
+        function findSetIndex(index) {
+            if (index >= currentQuestionSet.length) return 0;
+            
+            const question = currentQuestionSet[index];
+            if (!question.parentId) {
+                // 메인 문제인 경우, 그룹에서 몇 번째 세트인지 찾기
+                const questionGroups = groupQuestions(questionsData);
+                return questionGroups.findIndex(group => group[0].id === question.id);
+            } else {
+                // 부모의 인덱스 찾기
+                const parentId = question.parentId;
+                const parentIndex = currentQuestionSet.findIndex(q => q.id === parentId);
+                if (parentIndex >= 0) {
+                    const parentQuestion = currentQuestionSet[parentIndex];
+                    const questionGroups = groupQuestions(questionsData);
+                    return questionGroups.findIndex(group => group[0].id === parentQuestion.id);
+                }
+            }
+            return 0;
+        }
+
+        // 다음 세트 인덱스 찾기
+        function getNextSetIndex() {
+            const currentSet = getCurrentSet();
+            if (currentSet.length === 0) return currentIndex;
+            
+            const lastQuestionInSet = currentSet[currentSet.length - 1];
+            const lastIndex = currentQuestionSet.findIndex(q => q.id === lastQuestionInSet.id);
+            return Math.min(lastIndex + 1, currentQuestionSet.length - 1);
+        }
+
+        // 이전 세트 인덱스 찾기
+        function getPrevSetIndex() {
+            const currentSet = getCurrentSet();
+            if (currentSet.length === 0) return currentIndex;
+            
+            const firstQuestionInSet = currentSet[0];
+            const firstIndex = currentQuestionSet.findIndex(q => q.id === firstQuestionInSet.id);
+            return Math.max(firstIndex - 1, 0);
+        }
+
+        // 화면 업데이트
+        function updateDisplay() {
+            const contentDiv = document.getElementById('flashcard-content');
+            const questionNumberDiv = document.getElementById('question-number');
+            const bookmarkBtn = document.getElementById('bookmark-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const firstBtn = document.getElementById('first-btn');
+
+            if (currentQuestionSet.length === 0) {
+                contentDiv.innerHTML = '<div class="empty-message">표시할 문제가 없습니다.</div>';
+                questionNumberDiv.textContent = '문제 없음';
+                bookmarkBtn.style.display = 'none';
+                prevBtn.disabled = true;
+                nextBtn.disabled = true;
+                firstBtn.disabled = true;
+                return;
+            }
+
+            const currentQuestion = currentQuestionSet[currentIndex];
+            const isBookmarked = bookmarkedQuestions.has(currentQuestion.id);
+
+            // 문제 번호 표시 제거 (배지만 표시)
+            questionNumberDiv.textContent = '';
+
+            // 북마크 버튼 상태
+            bookmarkBtn.style.display = 'block';
+            bookmarkBtn.classList.toggle('active', isBookmarked);
+            bookmarkBtn.querySelector('i').className = isBookmarked ? 'fas fa-star' : 'far fa-star';
+
+            // 네비게이션 버튼 상태
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === currentQuestionSet.length - 1;
+            firstBtn.disabled = currentIndex === 0;
+
+            // 플래시카드 내용 - 현재 문제 하나만 표시
+            const keywordsArray = currentQuestion.keywords ? currentQuestion.keywords.split(',').map(k => k.trim()) : [];
+            const keywordsHTML = keywordsArray.length > 0 
+                ? keywordsArray.map(k => `<span>${k}</span>`).join('')
+                : '<span style="color: #999;">키워드 없음</span>';
+            
+            const questionNumber = currentQuestion.id;
+            
+            contentDiv.innerHTML = `
+                <div class="question-set-item">
+                    <div class="question-number-badge">${questionNumber}</div>
+                    <div class="question">${currentQuestion.text}</div>
+                    <div class="reveal-section">
+                        <button class="reveal-button" data-question-id="${currentQuestion.id}" data-type="keywords">
+                            <span><i class="fas fa-key"></i> 핵심 키워드</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="reveal-content" data-question-id="${currentQuestion.id}" data-type="keywords">
+                            <div class="keywords-content">${keywordsHTML}</div>
+                        </div>
+                        <button class="reveal-button" data-question-id="${currentQuestion.id}" data-type="answer">
+                            <span><i class="fas fa-lightbulb"></i> 예시 답변</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="reveal-content" data-question-id="${currentQuestion.id}" data-type="answer">
+                            <div class="answer-content">${formatAnswer(currentQuestion.answer)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // 클릭 이벤트 추가 (이벤트 위임 사용)
+            contentDiv.addEventListener('click', function(e) {
+                const btn = e.target.closest('.reveal-button');
+                if (btn) {
+                    const questionId = btn.dataset.questionId;
+                    const type = btn.dataset.type;
+                    const content = contentDiv.querySelector(`.reveal-content[data-question-id="${questionId}"][data-type="${type}"]`);
+                    if (content) {
+                        content.classList.toggle('show');
+                        btn.classList.toggle('revealed');
+                    }
+                }
+            });
+        }
+
+        // 타이머 함수들
+        function formatTime(totalSeconds) {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateTimer() {
+            document.getElementById('timer').textContent = formatTime(seconds);
+        }
+
+        function startTimer() {
+            if (!isTimerRunning) {
+                isTimerRunning = true;
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    updateTimer();
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            if (isTimerRunning) {
+                isTimerRunning = false;
+                clearInterval(timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            seconds = 0;
+            updateTimer();
+        }
+
+        // 북마크 저장/불러오기
+        function saveBookmarks() {
+            localStorage.setItem('bookmarkedQuestions', JSON.stringify(Array.from(bookmarkedQuestions)));
+        }
+
+        function loadBookmarks() {
+            const saved = localStorage.getItem('bookmarkedQuestions');
+            if (saved) {
+                bookmarkedQuestions = new Set(JSON.parse(saved));
+            }
+        }
+
+        // 이벤트 리스너
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookmarks();
+            setQuestionOrder();
+            updateDisplay();
+            updateTimer();
+
+            // 타이머 버튼
+            document.getElementById('start-timer').addEventListener('click', startTimer);
+            document.getElementById('pause-timer').addEventListener('click', pauseTimer);
+            document.getElementById('reset-timer').addEventListener('click', resetTimer);
+
+            // 모드 탭
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentMode = this.dataset.mode;
+                    currentIndex = 0;
+                    setQuestionOrder();
+                    updateDisplay();
+                });
+            });
+
+            // 북마크 버튼
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('#bookmark-btn')) {
+                    const btn = e.target.closest('#bookmark-btn');
+                    const currentQuestion = currentQuestionSet[currentIndex];
+                    if (currentQuestion) {
+                        if (bookmarkedQuestions.has(currentQuestion.id)) {
+                            bookmarkedQuestions.delete(currentQuestion.id);
+                        } else {
+                            bookmarkedQuestions.add(currentQuestion.id);
+                        }
+                        saveBookmarks();
+                        updateDisplay();
+                    }
+                }
+            });
+
+            // 네비게이션 버튼
+            document.getElementById('first-btn').addEventListener('click', function() {
+                currentIndex = 0;
+                updateDisplay();
+            });
+
+            document.getElementById('prev-btn').addEventListener('click', function() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateDisplay();
+                }
+            });
+
+            document.getElementById('next-btn').addEventListener('click', function() {
+                if (currentIndex < currentQuestionSet.length - 1) {
+                    currentIndex++;
+                    updateDisplay();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
